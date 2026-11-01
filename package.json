@@ -57,8 +57,12 @@
     "typescript": "~6.0.3"
   },
   "optionalDependencies": {
-    "html2canvas": "^1.4.1",
-    "jspdf": "^2.5.1",
     "webpack-bundle-analyzer": "^4.10.0"
+  },
+  "overrides": {
+    "lucide-angular": {
+      "@angular/core": "$@angular/core",
+      "@angular/common": "$@angular/common"
+    }
   }
 }
