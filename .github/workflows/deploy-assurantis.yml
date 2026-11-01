@@ -2,13 +2,18 @@ name: Deploy Assurantis to VPS
 
 on:
   push:
-    branches:
-      - main          # tu es bien sur main d'après le screenshot
-  workflow_dispatch:  # permet de lancer le workflow à la main
+    branches: [main]
+  workflow_dispatch:
+
+# Un seul déploiement à la fois, sans annuler celui en cours
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    environment: production
 
     steps:
       - name: Checkout code
@@ -25,15 +30,43 @@ jobs:
 
       - name: Build Angular app
         run: npm run build -- --configuration=production
-        # si besoin on adaptera en fonction de angular.json
+
+      - name: Check build output
+        run: test -f dist/assurantis-app/browser/index.html
 
       - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          HOST: ${{ secrets.VPS_HOST }}
         run: |
           mkdir -p ~/.ssh
-          echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
+          if [ -n "$KNOWN_HOSTS" ]; then
+            printf '%s\n' "$KNOWN_HOSTS" >> ~/.ssh/known_hosts
+          else
+            echo "::warning::VPS_KNOWN_HOSTS absent, fallback sur ssh-keyscan (moins sûr)"
+            ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
+          fi
 
-      - name: Deploy to VPS via rsync
+      # 1) tout sauf index.html (les fichiers hashés ne cassent pas l'ancienne version)
+      - name: Upload assets
         run: |
-          rsync -avz --delete dist/assurantis-app/browser/ ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:${{ secrets.VPS_PATH }}/
+          rsync -az --exclude 'index.html' \
+            dist/assurantis-app/browser/ \
+            "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:${{ secrets.VPS_PATH }}/"
+
+      # 2) index.html en dernier : bascule vers la nouvelle version
+      # 3) nettoyage des anciens fichiers
+      - name: Switch index.html and clean old files
+        run: |
+          rsync -az --delete \
+            dist/assurantis-app/browser/ \
+            "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:${{ secrets.VPS_PATH }}/"
+
+      - name: Smoke test
+        run: |
+          sleep 3
+          curl -fsS https://assurantis.be/ -o /dev/null
+          curl -fsS https://assurantis.be/api/mail/health
