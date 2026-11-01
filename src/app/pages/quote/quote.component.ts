@@ -14,10 +14,9 @@ interface QuoteFormData {
 }
 
 @Component({
-  selector: 'app-quote',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, LucideAngularModule,HttpClientModule],
-  template: `
+    selector: 'app-quote',
+    imports: [CommonModule, ReactiveFormsModule, LucideAngularModule, HttpClientModule],
+    template: `
     <section class="bg-assurantis-grayLighter min-h-screen py-12">
       <div class="container-custom max-w-4xl">
         
@@ -339,7 +338,7 @@ interface QuoteFormData {
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     @media print {
       body * {
         visibility: hidden;

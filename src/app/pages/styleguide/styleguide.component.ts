@@ -2,10 +2,9 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-styleguide',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-styleguide',
+    imports: [CommonModule],
+    template: `
     <section class="section-padding bg-white">
       <div class="container-custom">
         <h1 class="text-display mb-4">ASSURANTIS <span class="text-assurantis-red">Style Guide</span></h1>
@@ -368,6 +367,6 @@ import { CommonModule } from '@angular/common';
       </div>
     </section>
   `,
-  styles: []
+    styles: []
 })
 export class StyleguideComponent {}

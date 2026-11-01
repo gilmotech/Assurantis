@@ -4,10 +4,9 @@ import { RouterModule } from '@angular/router';
 import { LucideAngularModule, MapPin, Phone, Mail, Facebook, Linkedin, Instagram } from 'lucide-angular';
 
 @Component({
-  selector: 'app-footer',
-  standalone: true,
-  imports: [CommonModule, RouterModule, LucideAngularModule],
-  template: `
+    selector: 'app-footer',
+    imports: [CommonModule, RouterModule, LucideAngularModule],
+    template: `
     <footer class="bg-assurantis-grayDark text-white mt-auto">
       <!-- Main Footer -->
       <div class="container-custom py-16">
@@ -194,7 +193,7 @@ import { LucideAngularModule, MapPin, Phone, Mail, Facebook, Linkedin, Instagram
       </div>
     </footer>
   `,
-  styles: []
+    styles: []
 })
 export class AppFooterComponent {
   readonly MapPinIcon = MapPin;

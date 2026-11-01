@@ -7,10 +7,9 @@ import { sendMail } from '../../@core/api/fn/mail-controller/send-mail';
 import { environment } from '../../../environments/environment';
 
 @Component({
-  selector: 'app-contact',
-  standalone: true,
-  imports: [CommonModule, LucideAngularModule, ReactiveFormsModule,HttpClientModule],
-  template: `
+    selector: 'app-contact',
+    imports: [CommonModule, LucideAngularModule, ReactiveFormsModule, HttpClientModule],
+    template: `
     <section class="bg-gradient-to-br from-assurantis-grayLighter to-white py-20">
       <div class="container-custom text-center">
         <h1 class="text-display mb-6">Contactez-<span class="text-assurantis-red">nous</span></h1>
@@ -252,7 +251,7 @@ import { environment } from '../../../environments/environment';
       </div>
     </section>
   `,
-  styles: []
+    styles: []
 })
 export class ContactComponent {
   readonly MapPinIcon = MapPin;

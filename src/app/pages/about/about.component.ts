@@ -4,10 +4,9 @@ import { RouterModule } from '@angular/router';
 import { LucideAngularModule, Target, Award, Users, Heart, Shield, TrendingUp } from 'lucide-angular';
 
 @Component({
-  selector: 'app-about',
-  standalone: true,
-  imports: [CommonModule, RouterModule, LucideAngularModule],
-  template: `
+    selector: 'app-about',
+    imports: [CommonModule, RouterModule, LucideAngularModule],
+    template: `
     <!-- Hero -->
     <section class="bg-gradient-to-br from-assurantis-grayLighter to-white py-20">
       <div class="container-custom">
@@ -301,7 +300,7 @@ import { LucideAngularModule, Target, Award, Users, Heart, Shield, TrendingUp } 
       </div>
     </section>
   `,
-  styles: []
+    styles: []
 })
 export class AboutComponent {
   readonly TargetIcon = Target;

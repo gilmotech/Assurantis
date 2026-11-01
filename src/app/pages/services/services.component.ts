@@ -5,10 +5,9 @@ import { ViewportScroller } from '@angular/common';
 import { LucideAngularModule, Car, Home, Shield, Heart, TrendingUp, Briefcase, Check } from 'lucide-angular';
 
 @Component({
-  selector: 'app-services',
-  standalone: true,
-  imports: [CommonModule, RouterModule, LucideAngularModule],
-  template: `
+    selector: 'app-services',
+    imports: [CommonModule, RouterModule, LucideAngularModule],
+    template: `
     <!-- Hero -->
     <section class="bg-gradient-to-br from-assurantis-grayLighter to-white py-20">
       <div class="container-custom text-center">
@@ -380,7 +379,7 @@ import { LucideAngularModule, Car, Home, Shield, Heart, TrendingUp, Briefcase, C
       </div>
     </section>
   `,
-  styles: []
+    styles: []
 })
 export class ServicesComponent implements OnInit {
   readonly CarIcon = Car;

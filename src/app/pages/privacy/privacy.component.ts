@@ -2,10 +2,9 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-privacy',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-privacy',
+    imports: [CommonModule],
+    template: `
     <section class="bg-gradient-to-br from-assurantis-grayLighter to-white py-20">
       <div class="container-custom text-center max-w-4xl">
         <h1 class="text-display mb-6">Politique de <span class="text-assurantis-red">Confidentialité</span></h1>
@@ -274,6 +273,6 @@ import { CommonModule } from '@angular/common';
       </div>
     </section>
   `,
-  styles: []
+    styles: []
 })
 export class PrivacyComponent {}

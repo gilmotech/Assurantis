@@ -4,10 +4,9 @@ import { RouterModule } from '@angular/router';
 import { LucideAngularModule, ArrowRight, LucideIconData } from 'lucide-angular';
 
 @Component({
-  selector: 'app-service-card',
-  standalone: true,
-  imports: [CommonModule, RouterModule, LucideAngularModule],
-  template: `
+    selector: 'app-service-card',
+    imports: [CommonModule, RouterModule, LucideAngularModule],
+    template: `
     <div class="card group cursor-pointer h-full flex flex-col">
       <!-- Icon -->
       <div class="w-16 h-16 bg-assurantis-red/10 rounded-2xl flex items-center justify-center mb-6
@@ -42,7 +41,7 @@ import { LucideAngularModule, ArrowRight, LucideIconData } from 'lucide-angular'
       </a>
     </div>
   `,
-  styles: []
+    styles: []
 })
 export class AppServiceCardComponent {
   readonly ArrowRightIcon = ArrowRight;

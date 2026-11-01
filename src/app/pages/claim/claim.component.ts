@@ -12,10 +12,9 @@ import {
 import { environment } from '../../../environments/environment';
 
 @Component({
-  selector: 'app-claim',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, LucideAngularModule,HttpClientModule],
-  template: `
+    selector: 'app-claim',
+    imports: [CommonModule, ReactiveFormsModule, LucideAngularModule, HttpClientModule],
+    template: `
     <section class="bg-gradient-to-br from-assurantis-grayLighter to-white py-20">
       <div class="container-custom text-center">
         <h1 class="text-display mb-6">Déclarer un <span class="text-assurantis-red">Sinistre</span></h1>
@@ -350,7 +349,7 @@ import { environment } from '../../../environments/environment';
       </div>
     </section>
   `,
-  styles: []
+    styles: []
 })
 export class ClaimComponent {
   readonly AlertCircleIcon = AlertCircle;

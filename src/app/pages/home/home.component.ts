@@ -6,10 +6,9 @@ import { AppHeroComponent } from '../../components/hero/hero.component';
 import { AppServiceCardComponent } from '../../components/service-card/service-card.component';
 
 @Component({
-  selector: 'app-home',
-  standalone: true,
-  imports: [CommonModule, RouterModule, LucideAngularModule, AppHeroComponent, AppServiceCardComponent],
-  template: `
+    selector: 'app-home',
+    imports: [CommonModule, RouterModule, LucideAngularModule, AppHeroComponent, AppServiceCardComponent],
+    template: `
     <!-- Hero Section -->
     <app-hero
       title="Votre protection,<br><span class='text-assurantis-red'>notre priorité</span>"
@@ -262,7 +261,7 @@ import { AppServiceCardComponent } from '../../components/service-card/service-c
       </div>
     </section>
   `,
-  styles: []
+    styles: []
 })
 export class HomeComponent {
   readonly CarIcon = Car;

@@ -3,10 +3,9 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 @Component({
-  selector: 'app-hero',
-  standalone: true,
-  imports: [CommonModule, RouterModule],
-  template: `
+    selector: 'app-hero',
+    imports: [CommonModule, RouterModule],
+    template: `
     <section class="relative bg-gradient-to-br from-assurantis-grayLighter to-white overflow-hidden">
       <!-- Decorative Elements -->
       <div class="absolute top-0 right-0 w-96 h-96 bg-assurantis-red/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
@@ -78,7 +77,7 @@ import { RouterModule } from '@angular/router';
       </div>
     </section>
   `,
-  styles: []
+    styles: []
 })
 export class AppHeroComponent {
   @Input() title: string = '';

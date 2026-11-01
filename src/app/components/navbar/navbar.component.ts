@@ -4,10 +4,9 @@ import { RouterModule } from '@angular/router';
 import { LucideAngularModule, Menu, X, Phone } from 'lucide-angular';
 
 @Component({
-  selector: 'app-navbar',
-  standalone: true,
-  imports: [CommonModule, RouterModule, LucideAngularModule],
-  template: `
+    selector: 'app-navbar',
+    imports: [CommonModule, RouterModule, LucideAngularModule],
+    template: `
 <nav
   class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
   [ngClass]="{
@@ -155,7 +154,7 @@ import { LucideAngularModule, Menu, X, Phone } from 'lucide-angular';
 <!-- Spacer for fixed navbar -->
 <div class="h-20"></div>
   `,
-  styles: []
+    styles: []
 })
 export class AppNavbarComponent {
   readonly MenuIcon = Menu;
