@@ -1,4 +1,8 @@
-import { Component, HostListener } from '@angular/core';
+import {
+  Component,
+  HostListener,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { LucideAngularModule, Menu, X, Phone } from 'lucide-angular';
@@ -167,6 +171,7 @@ import { LucideAngularModule, Menu, X, Phone } from 'lucide-angular';
     <!-- Spacer for fixed navbar -->
     <div class="h-20"></div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [],
 })
 export class AppNavbarComponent {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterModule, ActivatedRoute } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
@@ -679,6 +679,7 @@ import {
       </div>
     </section>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [],
 })
 export class ServicesComponent implements OnInit {

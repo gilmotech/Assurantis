@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import {
   FormBuilder,
@@ -463,9 +463,7 @@ interface QuoteFormData {
                 <div class="flex justify-between">
                   <dt class="text-assurantis-gray">Type(s) d'assurance :</dt>
                   <dd class="font-semibold">
-                    {{
-                      formData.needs.insuranceTypes?.length || 0
-                    }}
+                    {{ formData.needs.insuranceTypes?.length || 0 }}
                     sélectionné(s)
                   </dd>
                 </div>
@@ -484,6 +482,7 @@ interface QuoteFormData {
       </div>
     }
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       @media print {
