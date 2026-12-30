@@ -18,7 +18,7 @@ import {
 import { MailRequestDto } from '../../@core/api/models';
 import { sendMail } from '../../@core/api/functions';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { environment } from '../../../environments/environment.prod';
+import { environment } from '../../../environments/environment';
 
 interface QuoteFormData {
   profile: any;
