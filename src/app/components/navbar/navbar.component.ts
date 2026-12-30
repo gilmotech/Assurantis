@@ -82,7 +82,7 @@ import { LucideAngularModule, Menu, X, Phone } from 'lucide-angular';
           <!-- CTA Buttons -->
           <div class="hidden lg:flex items-center space-x-4">
             <a
-              href="tel:+32123456789"
+              href="tel:+32477790383"
               class="flex items-center space-x-2 text-assurantis-grayDark hover:text-assurantis-red transition-colors duration-200"
             >
               <lucide-icon [img]="PhoneIcon" [size]="20"></lucide-icon>
@@ -149,7 +149,7 @@ import { LucideAngularModule, Menu, X, Phone } from 'lucide-angular';
             </a>
             <div class="pt-4 border-t border-assurantis-grayLight space-y-3">
               <a
-                href="tel:+32123456789"
+                href="tel:+32477790383"
                 class="flex items-center space-x-2 px-4 py-3 text-assurantis-grayDark hover:text-assurantis-red"
               >
                 <lucide-icon [img]="PhoneIcon" [size]="20"></lucide-icon>

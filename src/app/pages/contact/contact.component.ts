@@ -329,7 +329,7 @@ import { environment } from '../../../environments/environment';
 
         <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
           <a
-            href="tel:+32123456789"
+            href="tel:+32477790383"
             class="card text-center hover:border-assurantis-red transition-all group"
           >
             <div

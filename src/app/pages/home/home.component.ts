@@ -373,7 +373,7 @@ import { AppServiceCardComponent } from '../../components/service-card/service-c
             Besoin d'un renseignement immédiat ?
           </p>
           <a
-            href="tel:+32123456789"
+            href="tel:+32477790383"
             class="text-2xl font-bold hover:underline inline-flex items-center space-x-2"
           >
             <lucide-icon [img]="PhoneIcon" [size]="28"></lucide-icon>
