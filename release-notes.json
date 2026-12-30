@@ -1,0 +1,10 @@
+{
+  "title": "Mise à jour technique et renforcement de la sécurité",
+  "version": "",
+  "items": [
+    "Passage du site à Angular 22 : une version plus récente, plus rapide et mieux maintenue.",
+    "Renforcement de la sécurité des envois d'e-mails : protection contre les envois abusifs et masquage des informations techniques.",
+    "Sécurisation de l'accès au site : la connexion est désormais toujours chiffrée (HTTPS) et des protections supplémentaires ont été ajoutées dans le navigateur.",
+    "Mise à jour du service d'envoi des e-mails vers une version plus récente de sa technologie, pour plus de stabilité."
+  ]
+}
